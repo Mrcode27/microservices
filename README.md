@@ -4,6 +4,7 @@ Advanced Software Engineering project: **describe and develop microservices.**
 
 - 📄 **Exposé (theory):** [`docs/EXPOSE_MICROSERVICES.md`](docs/EXPOSE_MICROSERVICES.md)
 - 💻 **Demo:** a small online shop made of **3 Python microservices** and a **Tkinter desktop front end**
+- ☕ **Java team:** [`docs/JAVA_INTEGRATION.md`](docs/JAVA_INTEGRATION.md) explains how to connect a Java backend to the front end, with a tested Spring Boot example in [`java-example/`](java-example/product-service-springboot)
 
 ![Orders tab](docs/screenshot-orders.png)
 
@@ -23,7 +24,9 @@ Advanced Software Engineering project: **describe and develop microservices.**
   Product :5001 ◀── Order :5002 ──▶ Customer :5003
 ```
 
-The front end talks to the services **only through their REST/JSON endpoints** (`frontend-tkinter/api_client.py`). A backend written in another language, for example Java, can replace any service as long as it exposes the same endpoints. Change the URL with the environment variables `PRODUCT_SERVICE_URL`, `ORDER_SERVICE_URL` and `CUSTOMER_SERVICE_URL`.
+The front end talks to the services **only through their REST/JSON endpoints** (`frontend-tkinter/api_client.py`). A backend written in another language, for example Java, can replace any service as long as it exposes the same endpoints. Point the front end at it with the environment variables `PRODUCT_SERVICE_URL`, `ORDER_SERVICE_URL` and `CUSTOMER_SERVICE_URL`.
+
+**Connecting Java:** follow [`docs/JAVA_INTEGRATION.md`](docs/JAVA_INTEGRATION.md). It lists the exact JSON and error format a Java service must use, shows how to point the front end at it, and includes a Spring Boot Product Service (`java-example/product-service-springboot/`) that passes all the tests together with the Python services.
 
 ## Requirements
 
