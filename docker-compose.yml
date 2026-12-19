@@ -1,0 +1,19 @@
+# Starts the three Python microservices, each in its own container.
+#   docker compose up --build
+# Then run the desktop front end on your machine:  python frontend-tkinter/app.py
+services:
+  product-service:
+    build: ./python-services/product-service
+    ports: ["5001:5001"]
+
+  customer-service:
+    build: ./python-services/customer-service
+    ports: ["5003:5003"]
+
+  order-service:
+    build: ./python-services/order-service
+    ports: ["5002:5002"]
+    environment:
+      PRODUCT_SERVICE_URL: http://product-service:5001
+      CUSTOMER_SERVICE_URL: http://customer-service:5003
+    depends_on: [product-service, customer-service]
