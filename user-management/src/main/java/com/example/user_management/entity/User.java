@@ -11,12 +11,12 @@ import jakarta.persistence.Table;
 public class User {
     @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY) 
-    private Long id; 
+    private Long c_id; 
     private String name; 
     private String email; 
     // Getters and Setters
-        public Long getId() {
-        return id;
+        public Long getC_id() {
+        return c_id;
     }
        public String getName() {
         return name;

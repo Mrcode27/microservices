@@ -11,13 +11,13 @@ import jakarta.persistence.Table;
 public class Product {
     @Id 
     @GeneratedValue(strategy = GenerationType.IDENTITY) 
-    private Long id; 
+    private Long p_id; 
     private String name; 
     private float price;
     private int stockQuantity;
     // Getters and Setters
-    public Long getId() {
-        return id;
+    public Long getP_id() {
+        return p_id;
     }
 
     public String getName() {

@@ -230,7 +230,7 @@ class ShopApp(tk.Tk):
             return
 
         def done(product):
-            self.status.set(f"✔ Product '{product['name']}' added (id {product['id']})")
+            self.status.set(f"✔ Product '{product['name']}' added (id {product['p_id']})")
             for var in (self.p_name, self.p_price, self.p_stockQuantity):
                 var.set("")
             self.refresh_all(quiet=True)
@@ -260,7 +260,7 @@ class ShopApp(tk.Tk):
         name, email = self.c_name.get().strip(), self.c_email.get().strip()
 
         def done(customer):
-            self.status.set(f"✔ Customer '{customer['name']}' added (id {customer['id']})")
+            self.status.set(f"✔ Customer '{customer['name']}' added (id {customer['c_id']})")
             self.c_name.set("")
             self.c_email.set("")
             self.refresh_all(quiet=True)
@@ -315,14 +315,14 @@ class ShopApp(tk.Tk):
             if data["products"] is not None:
                 self._products = data["products"]
                 self._fill_table(self.products_tree, [
-                    (p["id"], p["name"], f"{p['price']:.2f}", p["stockQuantity"]) for p in self._products])
+                    (p["p_id"], p["name"], f"{p['price']:.2f}", p["stockQuantity"]) for p in self._products])
                 self._set_choices(self.order_product,
                                   [f"{p['name']} – {p['price']:.2f} EUR ({p['stockQuantity']} left)"
                                    for p in self._products])
             if data["customers"] is not None:
                 self._customers = data["customers"]
                 self._fill_table(self.customers_tree, [
-                    (c["id"], c["name"], c["email"]) for c in self._customers])
+                    (c["c_id"], c["name"], c["email"]) for c in self._customers])
                 self._set_choices(self.order_customer, [c["name"] for c in self._customers])
             if data["orders"] is not None:
                 self._fill_orders(data["orders"])

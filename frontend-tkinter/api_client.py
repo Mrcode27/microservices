@@ -11,7 +11,7 @@ import os
 import requests
 
 PRODUCT_SERVICE_URL = os.environ.get("PRODUCT_SERVICE_URL", "http://localhost:8081")
-ORDER_SERVICE_URL = os.environ.get("ORDER_SERVICE_URL", "http://localhost:5002")
+ORDER_SERVICE_URL = os.environ.get("ORDER_SERVICE_URL", "http://localhost:8081")
 CUSTOMER_SERVICE_URL = os.environ.get("CUSTOMER_SERVICE_URL", "http://localhost:8081")
 TIMEOUT = 3  # seconds
 
@@ -60,9 +60,9 @@ def list_orders():
     return _request("GET", f"{ORDER_SERVICE_URL}/api/orders")
 
 
-def create_order(customer_id, product_id, quantity):
+def create_order(c_id, p_id, quantity):
     return _request("POST", f"{ORDER_SERVICE_URL}/api/orders",
-                    json={"customerId": customer_id, "productId": product_id, "quantity": quantity})
+                    json={"customerId": c_id, "productId": p_id, "quantity": quantity})
 
 
 def cancel_order(order_id):
