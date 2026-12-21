@@ -10,9 +10,9 @@ import os
 
 import requests
 
-PRODUCT_SERVICE_URL = os.environ.get("PRODUCT_SERVICE_URL", "http://localhost:5001")
+PRODUCT_SERVICE_URL = os.environ.get("PRODUCT_SERVICE_URL", "http://localhost:8081")
 ORDER_SERVICE_URL = os.environ.get("ORDER_SERVICE_URL", "http://localhost:5002")
-CUSTOMER_SERVICE_URL = os.environ.get("CUSTOMER_SERVICE_URL", "http://localhost:5003")
+CUSTOMER_SERVICE_URL = os.environ.get("CUSTOMER_SERVICE_URL", "http://localhost:8081")
 TIMEOUT = 3  # seconds
 
 
@@ -37,21 +37,21 @@ def _request(method, url, **kwargs):
 
 # ----- Product Service -----
 def list_products():
-    return _request("GET", f"{PRODUCT_SERVICE_URL}/api/products")
+    return _request("GET", f"{PRODUCT_SERVICE_URL}/products")
 
 
-def create_product(name, price, stock):
-    return _request("POST", f"{PRODUCT_SERVICE_URL}/api/products",
-                    json={"name": name, "price": price, "stock": stock})
+def create_product(name, price, stockQuantity):
+    return _request("POST", f"{PRODUCT_SERVICE_URL}/products",
+                    json={"name": name, "price": price, "stockQuantity": stockQuantity})
 
 
 # ----- Customer Service -----
 def list_customers():
-    return _request("GET", f"{CUSTOMER_SERVICE_URL}/api/customers")
+    return _request("GET", f"{CUSTOMER_SERVICE_URL}/customers")
 
 
 def create_customer(name, email):
-    return _request("POST", f"{CUSTOMER_SERVICE_URL}/api/customers",
+    return _request("POST", f"{CUSTOMER_SERVICE_URL}/customers",
                     json={"name": name, "email": email})
 
 

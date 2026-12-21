@@ -3,7 +3,7 @@ Group 12 – Microservices Shop: Tkinter desktop front end
 ---------------------------------------------------------
 A desktop client for the three Python microservices:
 
-    Product Service   :5001   products and stock
+    Product Service   :5001   products and stockQuantity
     Order Service     :5002   orders (calls Product + Customer services)
     Customer Service  :5003   customers
 
@@ -143,7 +143,7 @@ class ShopApp(tk.Tk):
         ttk.Button(form, text="Place order", command=self.place_order).pack(side="left")
 
         ttk.Label(tab, text="Order Service (:5002) checks the customer with the Customer Service "
-                            "and reserves stock with the Product Service.",
+                            "and reserves stockQuantity with the Product Service.",
                   style="Hint.TLabel").pack(anchor="w", pady=(10, 4))
 
         table, self.orders_tree = self._make_table(tab, [
@@ -189,11 +189,11 @@ class ShopApp(tk.Tk):
             return
         order_id = int(selected[0])
         if not messagebox.askyesno("Cancel order", f"Cancel order #{order_id}?\n"
-                                   "The stock will be returned to the Product Service.", parent=self):
+                                   "The stockQuantity will be returned to the Product Service.", parent=self):
             return
 
         def done(order):
-            self.status.set(f"✔ Order #{order['id']} cancelled, stock returned")
+            self.status.set(f"✔ Order #{order['id']} cancelled, stockQuantity returned")
             self.refresh_all(quiet=True)
 
         self.run_async(lambda: api.cancel_order(order_id), done)
@@ -207,14 +207,14 @@ class ShopApp(tk.Tk):
         form.pack(fill="x")
         self.p_name = self._entry(form, "Name", 24)
         self.p_price = self._entry(form, "Price (EUR)", 10)
-        self.p_stock = self._entry(form, "Stock", 8)
+        self.p_stockQuantity = self._entry(form, "Stock", 8)
         ttk.Button(form, text="Add product", command=self.add_product).pack(side="left")
 
         ttk.Label(tab, text="Data owned by the Product Service (:5001).",
                   style="Hint.TLabel").pack(anchor="w", pady=(10, 4))
         table, self.products_tree = self._make_table(tab, [
             ("id", "ID", 50, "center"), ("name", "Name", 300, "w"),
-            ("price", "Price (EUR)", 120, "e"), ("stock", "Stock", 100, "e"),
+            ("price", "Price (EUR)", 120, "e"), ("stockQuantity", "Stock", 100, "e"),
         ])
         table.pack(fill="both", expand=True)
         return tab
@@ -223,19 +223,19 @@ class ShopApp(tk.Tk):
         name = self.p_name.get().strip()
         try:
             price = float(self.p_price.get().replace(",", "."))
-            stock = int(self.p_stock.get())
+            stockQuantity = int(self.p_stockQuantity.get())
         except ValueError:
-            messagebox.showwarning("Invalid data", "Price must be a number and stock a whole number.",
+            messagebox.showwarning("Invalid data", "Price must be a number and stockQuantity a whole number.",
                                    parent=self)
             return
 
         def done(product):
             self.status.set(f"✔ Product '{product['name']}' added (id {product['id']})")
-            for var in (self.p_name, self.p_price, self.p_stock):
+            for var in (self.p_name, self.p_price, self.p_stockQuantity):
                 var.set("")
             self.refresh_all(quiet=True)
 
-        self.run_async(lambda: api.create_product(name, price, stock), done)
+        self.run_async(lambda: api.create_product(name, price, stockQuantity), done)
 
     # ------------------------------------------------------------------
     # Customers tab  (Customer Service)
@@ -315,9 +315,9 @@ class ShopApp(tk.Tk):
             if data["products"] is not None:
                 self._products = data["products"]
                 self._fill_table(self.products_tree, [
-                    (p["id"], p["name"], f"{p['price']:.2f}", p["stock"]) for p in self._products])
+                    (p["id"], p["name"], f"{p['price']:.2f}", p["stockQuantity"]) for p in self._products])
                 self._set_choices(self.order_product,
-                                  [f"{p['name']} – {p['price']:.2f} EUR ({p['stock']} left)"
+                                  [f"{p['name']} – {p['price']:.2f} EUR ({p['stockQuantity']} left)"
                                    for p in self._products])
             if data["customers"] is not None:
                 self._customers = data["customers"]
