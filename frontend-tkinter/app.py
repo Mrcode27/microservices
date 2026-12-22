@@ -172,8 +172,8 @@ class ShopApp(tk.Tk):
         except ValueError:
             messagebox.showwarning("Invalid quantity", "Quantity must be a whole number ≥ 1.", parent=self)
             return
-        customer_id = self._customers[c_index]["id"]
-        product_id = self._products[p_index]["id"]
+        customer_id = self._customers[c_index]["c_id"]
+        product_id = self._products[p_index]["p_id"]
 
         def done(order):
             self.status.set(f"✔ Order #{order['id']} confirmed for {order['customerName']}: "
