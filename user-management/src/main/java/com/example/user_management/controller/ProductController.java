@@ -33,4 +33,9 @@ public class ProductController {
     public Product deleteProduct(@PathVariable Long id) {
         return productservice.deleteProduct(id);
     }
+
+    @GetMapping("/{id}")
+    public Product getProduct(@PathVariable Long id) {
+        return productservice.getProductById(id);
+    }
 }
