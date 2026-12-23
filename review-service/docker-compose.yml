@@ -1,0 +1,19 @@
+services:
+  review-service:
+    build: .
+    container_name: review-service
+    ports:
+      - "5004:5004"
+    environment:
+      # The Spring Boot Product Service runs on your machine, outside Docker.
+      PRODUCT_SERVICE_URL: http://host.docker.internal:8081
+      PRODUCT_PATH: /products
+      DB_PATH: /data/reviews.db
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # needed on Linux; Docker Desktop has it already
+    volumes:
+      - reviewdata:/data                      # keeps reviews.db when the container is recreated
+    restart: unless-stopped
+
+volumes:
+  reviewdata:
